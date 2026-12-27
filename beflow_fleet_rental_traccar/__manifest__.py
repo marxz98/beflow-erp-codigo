@@ -19,7 +19,7 @@ Se instala solo cuando están los dos módulos: un cliente sin GPS no arrastra
 Traccar.
 """,
     "author": "justbeflow.com",
-    "website": "https://justbeflow.com",
+    "website": "https://github.com/marxz98/beflow-erp-codigo/tree/main/beflow_fleet_rental_traccar",
     "license": "AGPL-3",
     "depends": ["beflow_fleet_rental_ext", "fleet_traccar"],
     "data": [],

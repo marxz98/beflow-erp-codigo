@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="balance" model="mis.report">
+        <field name="name">Balance general</field>
+        <field name="description">Activos, pasivos y patrimonio</field>
+    </record>
+    <record id="balance_dinero" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">10</field>
+        <field name="name">dinero</field>
+        <field name="description">Banco y efectivo</field>
+        <field name="expression">bale[('account_type', '=', 'asset_cash')]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="balance_por_cobrar" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">20</field>
+        <field name="name">por_cobrar</field>
+        <field name="description">Cuentas por cobrar</field>
+        <field name="expression">bale[('account_type', '=', 'asset_receivable')]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="balance_inventario" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">30</field>
+        <field name="name">inventario</field>
+        <field name="description">Inventario</field>
+        <field name="expression">bale[('code', '=like', '1.3.04.%')]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="balance_otros_activos" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">40</field>
+        <field name="name">otros_activos</field>
+        <field name="description">Otros activos</field>
+        <field name="expression">bale['&amp;', ('account_type', 'in', ('asset_current', 'asset_non_current', 'asset_prepayments', 'asset_fixed')), '!', ('code', '=like', '1.3.04.%')]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="balance_activos" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">50</field>
+        <field name="name">activos</field>
+        <field name="description">Total de activos</field>
+        <field name="expression">dinero + por_cobrar + inventario + otros_activos</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+    <record id="balance_por_pagar" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">60</field>
+        <field name="name">por_pagar</field>
+        <field name="description">Cuentas por pagar</field>
+        <field name="expression">-bale[('account_type', '=', 'liability_payable')]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="balance_otras_deudas" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">70</field>
+        <field name="name">otras_deudas</field>
+        <field name="description">Otros pasivos</field>
+        <field name="expression">-bale[('account_type', 'in', ('liability_current', 'liability_non_current', 'liability_credit_card'))]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="balance_pasivos" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">80</field>
+        <field name="name">pasivos</field>
+        <field name="description">Total de pasivos</field>
+        <field name="expression">por_pagar + otras_deudas</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+    <record id="balance_capital" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">90</field>
+        <field name="name">capital</field>
+        <field name="description">Capital</field>
+        <field name="expression">-bale[('account_type', 'in', ('equity', 'equity_unaffected'))]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="balance_anteriores" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">100</field>
+        <field name="name">anteriores</field>
+        <field name="description">Utilidades de ejercicios anteriores</field>
+        <field name="expression">-balu[]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+    </record>
+    <record id="balance_del_ano" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">110</field>
+        <field name="name">del_ano</field>
+        <field name="description">Utilidad del ejercicio</field>
+        <field name="expression">-bale[('account_type', 'in', ('income', 'income_other', 'expense', 'expense_depreciation', 'expense_direct_cost', 'expense_other'))]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="balance_patrimonio" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">120</field>
+        <field name="name">patrimonio</field>
+        <field name="description">Total de patrimonio</field>
+        <field name="expression">capital + anteriores + del_ano</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+    <record id="balance_descuadre" model="mis.report.kpi">
+        <field name="report_id" ref="balance"/>
+        <field name="sequence">130</field>
+        <field name="name">descuadre</field>
+        <field name="description">Diferencia de cuadre</field>
+        <field name="expression">activos - pasivos - patrimonio</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+    </record>
+</odoo>

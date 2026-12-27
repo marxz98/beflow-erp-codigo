@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="beflow_contacts.ContactNameField">
+        <t t-call="web.TextField"/>
+        <div t-if="isNew and known.contacts.length" class="o_known_contacts border bg-view fs-6 fw-normal mb-2" role="status">
+            <div class="px-3 pt-2 text-muted" t-esc="canOpen ? 'Contactos existentes. Seleccionar uno evita un registro duplicado.' : 'Contactos existentes. Cerrar esta ventana para seleccionarlos.'"/>
+            <t t-foreach="known.contacts" t-as="contact" t-key="contact.id">
+                <button type="button" class="btn btn-link d-block w-100 text-start px-3" t-att-disabled="!canOpen" t-on-click="() => this.use(contact)">
+                    <b t-esc="contact.name"/><span t-if="contact.detail" class="text-muted ms-2" t-esc="contact.detail"/>
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

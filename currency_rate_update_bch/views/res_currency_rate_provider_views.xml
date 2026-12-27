@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_currency_rate_provider_form" model="ir.ui.view">
+        <field name="name">res.currency.rate.provider.form.bch</field>
+        <field name="model">res.currency.rate.provider</field>
+        <field name="inherit_id" ref="currency_rate_update.res_currency_rate_provider_form_view"/>
+        <field name="arch" type="xml">
+            <!-- «Conectar» ya trae los últimos días. -->
+            <xpath expr="//header//button" position="attributes"><attribute name="invisible">service == 'BCH'</attribute></xpath>
+            <field name="last_successful_run" position="after">
+                <field name="bch_key" password="True" placeholder="Optional" invisible="service != 'BCH'"/>
+                <button name="action_bch_connect" type="object" string="Connect" class="btn-primary" invisible="service != 'BCH'" groups="account.group_account_manager" colspan="2"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,95 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: currency_rate_update_bch
+#: model:ir.model.fields,field_description:currency_rate_update_bch.field_res_currency_rate_provider__bch_key
+msgid "BCH Key"
+msgstr "Clave del Banco Central"
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "The dollar has not been updated for days"
+msgstr "Tipo de cambio del dólar desactualizado"
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "The Banco Central de Honduras did not answer."
+msgstr "El Banco Central de Honduras no respondió."
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "The Banco Central de Honduras only gives the dollar in lempiras."
+msgstr "El Banco Central de Honduras solo publica el dólar en lempiras."
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "The Banco Central de Honduras sent a rate that makes no sense for %s."
+msgstr "El Banco Central de Honduras devolvió un tipo de cambio no válido para el %s."
+
+#. module: currency_rate_update_bch
+#: model_terms:ir.ui.view,arch_db:currency_rate_update_bch.res_currency_rate_provider_form
+msgid "Connect"
+msgstr "Conectar"
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "The dollar is at L %(rate).4f since %(day)s, and it will be updated every day."
+msgstr "Conexión establecida. Tipo de cambio: L %(rate).4f (%(day)s). Se actualizará a diario."
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "The Banco Central de Honduras"
+msgstr "El Banco Central de Honduras"
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "%s did not accept the key."
+msgstr "%s rechazó la clave."
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "%(source)s answered %(code)s."
+msgstr "%(source)s respondió con el código %(code)s."
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "%s did not answer."
+msgstr "%s no respondió."
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "%s sent too much data."
+msgstr "%s devolvió una respuesta demasiado grande."
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "%s did not send a rate."
+msgstr "%s no devolvió un tipo de cambio."
+
+#. module: currency_rate_update_bch
+#. odoo-python
+#: code:addons/currency_rate_update_bch/models/res_currency_rate_provider.py:0
+msgid "There are no recent rates of the Banco Central de Honduras."
+msgstr "No hay tipos de cambio recientes del Banco Central de Honduras."
+
+#. module: currency_rate_update_bch
+#: model:ir.model.fields,help:currency_rate_update_bch.field_res_currency_rate_provider__bch_key
+msgid "Optional. Without it, BeFlow provides the rate of the Banco Central. It is free: https://bchapi-am.developer.azure-api.net"
+msgstr "Opcional. Sin ella, BeFlow proporciona el tipo de cambio del Banco Central. Se obtiene sin costo en https://bchapi-am.developer.azure-api.net"
+
+#. module: currency_rate_update_bch
+#: model_terms:ir.ui.view,arch_db:currency_rate_update_bch.res_currency_rate_provider_form
+msgid "Optional"
+msgstr "Opcional"

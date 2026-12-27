@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="income" model="mis.report">
+        <field name="name">Estado de resultados</field>
+        <field name="description">Ingresos, costos y gastos del periodo</field>
+    </record>
+    <record id="income_ventas" model="mis.report.kpi">
+        <field name="report_id" ref="income"/>
+        <field name="sequence">10</field>
+        <field name="name">ventas</field>
+        <field name="description">Ventas</field>
+        <field name="expression">-balp['&amp;', ('account_type', '=', 'income'), ('code', '=like', '4.1.%')]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="income_costo" model="mis.report.kpi">
+        <field name="report_id" ref="income"/>
+        <field name="sequence">20</field>
+        <field name="name">costo</field>
+        <field name="description">Costo de ventas</field>
+        <field name="expression">balp[('code', '=like', '5.%')]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="income_ganancia_bruta" model="mis.report.kpi">
+        <field name="report_id" ref="income"/>
+        <field name="sequence">30</field>
+        <field name="name">ganancia_bruta</field>
+        <field name="description">Utilidad bruta</field>
+        <field name="expression">ventas - costo</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+    <record id="income_margen" model="mis.report.kpi">
+        <field name="report_id" ref="income"/>
+        <field name="sequence">40</field>
+        <field name="name">margen</field>
+        <field name="description">Margen bruto</field>
+        <field name="expression">ganancia_bruta / ventas if ventas else AccountingNone</field>
+        <field name="type">pct</field>
+    </record>
+    <record id="income_gastos" model="mis.report.kpi">
+        <field name="report_id" ref="income"/>
+        <field name="sequence">50</field>
+        <field name="name">gastos</field>
+        <field name="description">Gastos</field>
+        <field name="expression">balp['&amp;', ('account_type', 'in', ('expense', 'expense_depreciation', 'expense_direct_cost', 'expense_other')), '!', ('code', '=like', '5.%')]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="income_otros_ingresos" model="mis.report.kpi">
+        <field name="report_id" ref="income"/>
+        <field name="sequence">60</field>
+        <field name="name">otros_ingresos</field>
+        <field name="description">Otros ingresos</field>
+        <field name="expression">-balp['|', ('account_type', '=', 'income_other'), '&amp;', ('account_type', '=', 'income'), '!', ('code', '=like', '4.1.%')]</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_line"/>
+        <field name="auto_expand_accounts" eval="True"/>
+        <field name="auto_expand_accounts_style_id" ref="style_account"/>
+    </record>
+    <record id="income_ganancia_neta" model="mis.report.kpi">
+        <field name="report_id" ref="income"/>
+        <field name="sequence">70</field>
+        <field name="name">ganancia_neta</field>
+        <field name="description">Utilidad neta</field>
+        <field name="expression">ganancia_bruta - gastos + otros_ingresos</field>
+        <field name="type">num</field>
+        <field name="style_id" ref="style_total"/>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form" model="ir.ui.view">
+        <field name="name">res.partner.form.beflow.contacts</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <!-- Un contacto puede tener los dos roles. Los de una persona dentro de una empresa son los de su empresa. -->
+            <xpath expr="//h1/following-sibling::div[field[@name='phone']]" position="after">
+                <div name="roles" class="d-flex gap-4 mt-2" invisible="parent_id">
+                    <span class="d-inline-flex"><field name="is_customer"/><label for="is_customer" string="Cliente"/></span>
+                    <span class="d-inline-flex"><field name="is_supplier"/><label for="is_supplier" string="Proveedor"/></span>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='sale']/field[@name='is_customer']" position="attributes"><attribute name="invisible">1</attribute></xpath>
+            <xpath expr="//group[@name='purchase']/field[@name='is_supplier']" position="attributes"><attribute name="invisible">1</attribute></xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_tree" model="ir.ui.view">
+        <field name="name">res.partner.list.beflow.contacts</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='complete_name']" position="after">
+                <field name="is_customer" string="Cliente" optional="show" width="80px"/>
+                <field name="is_supplier" string="Proveedor" optional="show" width="100px"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

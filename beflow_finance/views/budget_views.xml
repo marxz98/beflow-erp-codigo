@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="budget_item_list" model="ir.ui.view">
+        <field name="name">mis.budget.by.account.item.list.beflow</field>
+        <field name="model">mis.budget.by.account.item</field>
+        <field name="inherit_id" ref="mis_builder_budget.mis_budget_by_account_item_list_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="attributes"><attribute name="optional">hide</attribute></field>
+            <field name="analytic_distribution" position="attributes"><attribute name="column_invisible">1</attribute></field>
+            <field name="date_range_id" position="attributes"><attribute name="optional">hide</attribute></field>
+            <field name="date_to" position="attributes"><attribute name="string">Hasta</attribute></field>
+            <field name="debit" position="attributes"><attribute name="column_invisible">1</attribute></field>
+            <field name="credit" position="attributes"><attribute name="column_invisible">1</attribute></field>
+            <field name="balance" position="replace">
+                <field name="planned"/>
+                <field name="actual"/>
+                <field name="available"/>
+                <field name="progress" widget="percentage"/>
+                <field name="light" widget="badge" decoration-success="light == 'good'" decoration-warning="light == 'near'" decoration-danger="light == 'bad'"/>
+            </field>
+        </field>
+    </record>
+    <record id="mis_builder_budget.mis_budget_by_account_item_act_window" model="ir.actions.act_window">
+        <field name="name">Presupuesto y ejecución</field>
+        <field name="view_mode">list</field>
+    </record>
+    <record id="mis_builder_budget.mis_budget_by_account_act_window" model="ir.actions.act_window"><field name="name">Presupuestos</field></record>
+    <!-- Al nivel de los demás reportes. El presupuesto por indicador se oculta: con el de cuentas alcanza y no hay que configurar nada. -->
+    <record id="mis_builder_budget.mis_budget_by_account_menu" model="ir.ui.menu">
+        <field name="name">Presupuestos</field>
+        <field name="parent_id" ref="account.menu_finance_reports"/>
+        <field name="sequence">4</field>
+    </record>
+    <record id="mis_builder_budget.mis_budget_menu" model="ir.ui.menu"><field name="active" eval="False"/></record>
+</odoo>

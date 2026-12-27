@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="reconcile_form" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.reconcile.beflow</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="inherit_id" ref="account_reconcile_oca.bank_statement_line_form_reconcile_view"/>
+        <field name="arch" type="xml">
+            <!-- La OCA todavía no lo traduce. -->
+            <page name="narration" position="attributes"><attribute name="string">Notas</attribute></page>
+        </field>
+    </record>
+
+    <record id="statement_lines" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.list.beflow</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="inherit_id" ref="account_statement_base.account_bank_statement_line_tree"/>
+        <field name="arch" type="xml">
+            <button name="action_open_journal_entry" position="attributes"><attribute name="title">Abrir asiento contable</attribute></button>
+        </field>
+    </record>
+
+    <record id="move_form" model="ir.ui.view">
+        <field name="name">account.move.form.beflow.finance</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_journal_items']//span" position="replace"><span class="o_stat_text">Apuntes contables</span></xpath>
+        </field>
+    </record>
+</odoo>

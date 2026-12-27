@@ -1,0 +1,16 @@
+# Generado por scripts/sync-oca-addons.sh — no editar a mano
+# branch=19.0
+# 2026-11-24T20:13:56Z
+account-financial-tools 4a1c88766c18637b682076d22febc69baf36a149
+account-financial-reporting 94ad4583839c7a5e6d5cd0fd5f84f960cf37add8
+reporting-engine ba46b0da7be00f2b86e60df4b8f521a6fcb9235f
+server-ux f1a4319461e40f7ab8ad347e02deaaee708857ea
+contract 859ba5d91673d8efb33ba7bbc31a7efc957965b3
+maintenance a1ae4cec05380545ff54494c6fdbd47605d13261
+brand 539439c6b04efe4808bfe0b7cab307aa60ff0f64
+product-attribute 29ed46a0dbade705a1191fc746ad70e128ace416
+mis-builder ed6414a11555ac4abf1d5c8f90a57b9a62e00925
+currency ec7e09510afd3d504604b83e38c9b07be6ec7aea
+account-reconcile 3878aff3c54b6a8777dcb9cd0d1b6f77e3d1283d
+bank-statement-import 07eb94658742a824069db3d6490f88197fede5a4
+partner-contact f581d8c0d9f1ef7284c80a7dfd4548c2412a0731

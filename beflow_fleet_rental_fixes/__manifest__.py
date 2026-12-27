@@ -60,7 +60,7 @@ Devolver sin ser manager. Al verificar la devolución se libera la reserva del
 contrato aunque el usuario de rentas no pueda borrar reservas.
 """,
     "author": "justbeflow.com",
-    "website": "https://justbeflow.com",
+    "website": "https://github.com/marxz98/beflow-erp-codigo/tree/main/beflow_fleet_rental_fixes",
     "license": "AGPL-3",
     "depends": ["fleet_rental"],
     "data": [

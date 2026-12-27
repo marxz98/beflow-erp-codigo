@@ -52,7 +52,7 @@ Las fechas de cobertura de las líneas (`rental_date_from/to`) solo las pone la
 facturación de rentas: a mano o por RPC dejarían días sin cobrar.
 """,
     "author": "justbeflow.com",
-    "website": "https://justbeflow.com",
+    "website": "https://github.com/marxz98/beflow-erp-codigo/tree/main/beflow_fleet_rental_ext",
     "license": "AGPL-3",
     "depends": ["beflow_fleet_rental_fixes"],
     "data": [
